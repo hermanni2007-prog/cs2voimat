@@ -1,5 +1,5 @@
-Ajettu: 2026-11-29T11:36:38Z
-Kartat: 10886 (top75-vs-top75 2568), train/test-raja 2026-09-27
+Ajettu: 2026-11-29T19:49:26Z
+Kartat: 10893 (top75-vs-top75 2568), train/test-raja 2026-09-27
 Kentan CT-etu (train): {'Ancient': 0.527, 'Anubis': 0.487, 'Cache': 0.52, 'Dust II': 0.51, 'Inferno': 0.515, 'Mirage': 0.547, 'Nuke': 0.551, 'Overpass': 0.551, '_all': 0.528}
 
 === K-haku (train, log loss / kierros) ===
@@ -18,9 +18,9 @@ Valittu (train): K=4, tau=0.3
 === TESTI (nakematon jakso, top75-vs-top75) ===
 1) Kierrokset: xR 0.69225 vs pelkka CT/T-perustaso 0.69027  (n=21354 kierrosta)
 2) Kartat:     xR 0.6914 vs 50/50 0.6931  (n=515)
-3) SARJAT (samat 377 sarjaa, train-sarjoja kalibrointiin 1187):
-     raaka:        xR 0.6887  vs tuotanto-Elo 0.6814
-     kalibroitu:   xR 0.6861 (tau=0.55)  vs tuotanto-Elo 0.6769 (tau=0.6)
-     osumatarkkuus (kalibrointi ei vaikuta): xR 0.546  vs tuotanto-Elo 0.599
+3) SARJAT (samat 384 sarjaa, train-sarjoja kalibrointiin 1187):
+     raaka:        xR 0.6897  vs tuotanto-Elo 0.6812
+     kalibroitu:   xR 0.6867 (tau=0.55)  vs tuotanto-Elo 0.6769 (tau=0.6)
+     osumatarkkuus (kalibrointi ei vaikuta): xR 0.542  vs tuotanto-Elo 0.602
 
 -> xR EI paranna sarjaennustetta, kun molemmat on kalibroitu reilusti train-datalla.

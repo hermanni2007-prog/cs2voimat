@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-11-29T11:36:38.248930+00:00",
+  "updated_utc": "2026-11-29T19:49:25.876268+00:00",
   "tournaments_total": 920,
   "tournaments_done": 920,
   "tournaments_ok": 812,
   "tournaments_ok_no_brackets": 84,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 10929,
+  "maps_collected": 10936,
   "last_tournament": {
-    "tournament": "PGL Major Singapore 2026 - Round 3",
+    "tournament": "United21 Season 59 - Group C",
     "status": "ok_no_brackets",
     "maps_found": 0,
-    "at": "2026-11-29T11:36:38.246029+00:00"
+    "at": "2026-11-29T19:49:25.873429+00:00"
   }
 }
