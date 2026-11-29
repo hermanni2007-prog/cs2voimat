@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-11-29T02:34:55.636108+00:00",
+  "updated_utc": "2026-11-29T11:36:02.137749+00:00",
   "window_days": 240,
   "teams_total": 75,
   "teams_done": 75,
   "teams_ok": 69,
   "teams_not_found": 6,
   "teams_error": 0,
-  "matches_collected": 6283,
+  "matches_collected": 6300,
   "last_team": {
     "team": "GenOne",
     "status": "ok",
-    "matches_found": 1,
-    "at": "2026-11-28T22:06:42.832853+00:00"
+    "matches_found": 0,
+    "at": "2026-11-29T11:36:02.135548+00:00"
   }
 }
