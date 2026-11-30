@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-11-30T01:26:30.174176+00:00",
-  "tournaments_total": 920,
-  "tournaments_done": 920,
-  "tournaments_ok": 812,
+  "updated_utc": "2026-11-30T10:38:16.256107+00:00",
+  "tournaments_total": 921,
+  "tournaments_done": 921,
+  "tournaments_ok": 813,
   "tournaments_ok_no_brackets": 84,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 10936,
+  "maps_collected": 10946,
   "last_tournament": {
-    "tournament": "United21 Season 59 - Group C",
-    "status": "ok_no_brackets",
-    "maps_found": 0,
-    "at": "2026-11-29T19:49:25.873429+00:00"
+    "tournament": "CyberClash Season 3 OQ #1",
+    "status": "ok",
+    "maps_found": 10,
+    "at": "2026-11-30T10:38:16.249783+00:00"
   }
 }
