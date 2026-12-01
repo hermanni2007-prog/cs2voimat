@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-11-30T23:59:35.329546+00:00",
-  "tournaments_total": 922,
-  "tournaments_done": 922,
-  "tournaments_ok": 813,
+  "updated_utc": "2026-12-01T12:53:41.129766+00:00",
+  "tournaments_total": 923,
+  "tournaments_done": 923,
+  "tournaments_ok": 814,
   "tournaments_ok_no_brackets": 85,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 10946,
+  "maps_collected": 10957,
   "last_tournament": {
-    "tournament": "Journey Winter 2026 - Group A",
-    "status": "ok_no_brackets",
-    "maps_found": 0,
-    "at": "2026-11-30T23:59:35.320718+00:00"
+    "tournament": "CyberClash Season 3 OQ #2",
+    "status": "ok",
+    "maps_found": 11,
+    "at": "2026-12-01T12:53:41.127250+00:00"
   }
 }
