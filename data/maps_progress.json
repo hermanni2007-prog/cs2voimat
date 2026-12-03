@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-02T11:23:04.727605+00:00",
-  "tournaments_total": 924,
-  "tournaments_done": 924,
+  "updated_utc": "2026-12-03T13:39:13.769634+00:00",
+  "tournaments_total": 925,
+  "tournaments_done": 925,
   "tournaments_ok": 814,
-  "tournaments_ok_no_brackets": 86,
+  "tournaments_ok_no_brackets": 87,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
   "maps_collected": 10957,
   "last_tournament": {
-    "tournament": "Journey Winter 2026 - Group B",
+    "tournament": "Journey Winter 2026 - Group C",
     "status": "ok_no_brackets",
     "maps_found": 0,
-    "at": "2026-12-02T11:23:04.724693+00:00"
+    "at": "2026-12-03T13:39:13.765997+00:00"
   }
 }
