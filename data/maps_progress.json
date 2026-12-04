@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-03T13:39:13.769634+00:00",
-  "tournaments_total": 925,
-  "tournaments_done": 925,
-  "tournaments_ok": 814,
-  "tournaments_ok_no_brackets": 87,
+  "updated_utc": "2026-12-04T08:59:16.448435+00:00",
+  "tournaments_total": 931,
+  "tournaments_done": 931,
+  "tournaments_ok": 817,
+  "tournaments_ok_no_brackets": 90,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 10957,
+  "maps_collected": 10979,
   "last_tournament": {
-    "tournament": "Journey Winter 2026 - Group C",
-    "status": "ok_no_brackets",
-    "maps_found": 0,
-    "at": "2026-12-03T13:39:13.765997+00:00"
+    "tournament": "United21 Season 59 - Playoffs",
+    "status": "ok",
+    "maps_found": 4,
+    "at": "2026-12-04T08:59:16.445345+00:00"
   }
 }
