@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-04T08:59:16.448435+00:00",
-  "tournaments_total": 931,
-  "tournaments_done": 931,
-  "tournaments_ok": 817,
+  "updated_utc": "2026-12-04T17:48:52.555168+00:00",
+  "tournaments_total": 933,
+  "tournaments_done": 933,
+  "tournaments_ok": 819,
   "tournaments_ok_no_brackets": 90,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 10979,
+  "maps_collected": 10994,
   "last_tournament": {
-    "tournament": "United21 Season 59 - Playoffs",
+    "tournament": "CCT EU 2026 Series #15 - Playoffs",
     "status": "ok",
-    "maps_found": 4,
-    "at": "2026-12-04T08:59:16.445345+00:00"
+    "maps_found": 7,
+    "at": "2026-12-04T17:48:52.551494+00:00"
   }
 }
