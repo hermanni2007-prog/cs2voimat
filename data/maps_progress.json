@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-05T04:46:17.640583+00:00",
+  "updated_utc": "2026-12-05T22:19:25.856271+00:00",
   "tournaments_total": 934,
   "tournaments_done": 934,
   "tournaments_ok": 821,
   "tournaments_ok_no_brackets": 89,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 11007,
+  "maps_collected": 11048,
   "last_tournament": {
-    "tournament": "Journey Winter 2026 - Playoffs",
+    "tournament": "CCT EU 2026 Series #15 - Playoffs",
     "status": "ok",
-    "maps_found": 2,
-    "at": "2026-12-05T00:32:20.997659+00:00"
+    "maps_found": 13,
+    "at": "2026-12-05T22:19:25.852977+00:00"
   }
 }

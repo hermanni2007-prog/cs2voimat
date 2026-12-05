@@ -1,26 +1,26 @@
-Ajettu: 2026-12-05T04:46:18Z
-Kartat: 10964 (top75-vs-top75 2578), train/test-raja 2026-09-28
-Kentan CT-etu (train): {'Ancient': 0.527, 'Anubis': 0.487, 'Cache': 0.52, 'Dust II': 0.509, 'Inferno': 0.516, 'Mirage': 0.548, 'Nuke': 0.551, 'Overpass': 0.551, '_all': 0.528}
+Ajettu: 2026-12-05T22:19:26Z
+Kartat: 11005 (top75-vs-top75 2580), train/test-raja 2026-09-29
+Kentan CT-etu (train): {'Ancient': 0.527, 'Anubis': 0.488, 'Cache': 0.519, 'Dust II': 0.509, 'Inferno': 0.516, 'Mirage': 0.547, 'Nuke': 0.551, 'Overpass': 0.551, '_all': 0.528}
 
 === K-haku (train, log loss / kierros) ===
-  K=  0.5  train_round_ll=0.68993
-  K=    1  train_round_ll=0.68948
-  K=    2  train_round_ll=0.68899
-  K=    3  train_round_ll=0.68879
-  K=    4  train_round_ll=0.68876
-  K=    6  train_round_ll=0.68898
-  K=    8  train_round_ll=0.68947
-  K=   12  train_round_ll=0.69095
-  K=   16  train_round_ll=0.69295
+  K=  0.5  train_round_ll=0.68994
+  K=    1  train_round_ll=0.68949
+  K=    2  train_round_ll=0.68900
+  K=    3  train_round_ll=0.68880
+  K=    4  train_round_ll=0.68877
+  K=    6  train_round_ll=0.68899
+  K=    8  train_round_ll=0.68948
+  K=   12  train_round_ll=0.69096
+  K=   16  train_round_ll=0.69296
 
 Valittu (train): K=4, tau=0.3
 
 === TESTI (nakematon jakso, top75-vs-top75) ===
-1) Kierrokset: xR 0.69254 vs pelkka CT/T-perustaso 0.69028  (n=21496 kierrosta)
-2) Kartat:     xR 0.6930 vs 50/50 0.6931  (n=518)
-3) SARJAT (samat 422 sarjaa, train-sarjoja kalibrointiin 1191):
-     raaka:        xR 0.6894  vs tuotanto-Elo 0.6776
-     kalibroitu:   xR 0.6867 (tau=0.55)  vs tuotanto-Elo 0.6750 (tau=0.6)
-     osumatarkkuus (kalibrointi ei vaikuta): xR 0.538  vs tuotanto-Elo 0.609
+1) Kierrokset: xR 0.69241 vs pelkka CT/T-perustaso 0.69001  (n=21398 kierrosta)
+2) Kartat:     xR 0.6935 vs 50/50 0.6931  (n=516)
+3) SARJAT (samat 428 sarjaa, train-sarjoja kalibrointiin 1192):
+     raaka:        xR 0.6917  vs tuotanto-Elo 0.6805
+     kalibroitu:   xR 0.6879 (tau=0.55)  vs tuotanto-Elo 0.6768 (tau=0.6)
+     osumatarkkuus (kalibrointi ei vaikuta): xR 0.533  vs tuotanto-Elo 0.605
 
 -> xR EI paranna sarjaennustetta, kun molemmat on kalibroitu reilusti train-datalla.

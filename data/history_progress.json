@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-05T04:46:17.373675+00:00",
+  "updated_utc": "2026-12-05T22:16:29.800291+00:00",
   "window_days": 240,
   "teams_total": 75,
   "teams_done": 75,
   "teams_ok": 69,
   "teams_not_found": 6,
   "teams_error": 0,
-  "matches_collected": 6421,
+  "matches_collected": 6443,
   "last_team": {
     "team": "Imperial",
     "status": "ok",
     "matches_found": 0,
-    "at": "2026-12-05T00:31:10.185396+00:00"
+    "at": "2026-12-05T22:16:29.797355+00:00"
   }
 }
