@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-07T09:55:07.287379+00:00",
+  "updated_utc": "2026-12-08T00:25:12.688049+00:00",
   "window_days": 240,
   "teams_total": 75,
-  "teams_done": 6,
-  "teams_ok": 0,
+  "teams_done": 75,
+  "teams_ok": 69,
   "teams_not_found": 6,
   "teams_error": 0,
-  "matches_collected": 6453,
+  "matches_collected": 6479,
   "last_team": {
     "team": "Betclic",
-    "status": "pending",
-    "matches_found": 0,
-    "at": "2026-12-07T01:20:27.676584+00:00"
+    "status": "ok",
+    "matches_found": 2,
+    "at": "2026-12-08T00:25:12.686705+00:00"
   }
 }
