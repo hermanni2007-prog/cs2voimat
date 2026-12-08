@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-08T09:33:18.408011+00:00",
+  "updated_utc": "2026-12-08T21:38:06.562419+00:00",
   "tournaments_total": 968,
   "tournaments_done": 968,
-  "tournaments_ok": 846,
-  "tournaments_ok_no_brackets": 98,
+  "tournaments_ok": 848,
+  "tournaments_ok_no_brackets": 96,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 11597,
+  "maps_collected": 11602,
   "last_tournament": {
-    "tournament": "Moscow Cyber Games '26: EU OQ3",
+    "tournament": "ECL Season 52: AS Cup #4",
     "status": "ok",
-    "maps_found": 18,
-    "at": "2026-12-08T09:33:18.405209+00:00"
+    "maps_found": 5,
+    "at": "2026-12-08T21:38:06.559302+00:00"
   }
 }
