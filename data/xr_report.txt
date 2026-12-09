@@ -1,4 +1,4 @@
-Ajettu: 2026-12-08T21:38:07Z
+Ajettu: 2026-12-09T05:32:26Z
 Kartat: 11559 (top75-vs-top75 2580), train/test-raja 2026-09-29
 Kentan CT-etu (train): {'Ancient': 0.528, 'Anubis': 0.487, 'Cache': 0.521, 'Dust II': 0.51, 'Inferno': 0.516, 'Mirage': 0.547, 'Nuke': 0.551, 'Overpass': 0.552, '_all': 0.528}
 
