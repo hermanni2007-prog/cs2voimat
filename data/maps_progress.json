@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-09T20:03:03.867535+00:00",
+  "updated_utc": "2026-12-10T09:01:58.316982+00:00",
   "tournaments_total": 970,
   "tournaments_done": 970,
   "tournaments_ok": 850,
   "tournaments_ok_no_brackets": 96,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 11632,
+  "maps_collected": 11635,
   "last_tournament": {
-    "tournament": "BCL S3: WINTER CUP - Playoffs",
+    "tournament": "ECL Season 52: SA Cup #4",
     "status": "ok",
-    "maps_found": 11,
-    "at": "2026-12-09T20:03:03.863483+00:00"
+    "maps_found": 3,
+    "at": "2026-12-10T09:01:58.290837+00:00"
   }
 }
