@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-11T02:27:19.913006+00:00",
+  "updated_utc": "2026-12-11T17:53:17.795432+00:00",
   "tournaments_total": 978,
   "tournaments_done": 978,
   "tournaments_ok": 858,
   "tournaments_ok_no_brackets": 96,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 11763,
+  "maps_collected": 11766,
   "last_tournament": {
-    "tournament": "CROSSFIRE EU Christmas Kickoff '26",
+    "tournament": "ECL Season 52: SA Cup #4",
     "status": "ok",
-    "maps_found": 9,
-    "at": "2026-12-11T02:27:19.910227+00:00"
+    "maps_found": 3,
+    "at": "2026-12-11T17:53:17.791566+00:00"
   }
 }

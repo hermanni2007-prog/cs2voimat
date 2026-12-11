@@ -1,5 +1,5 @@
-Ajettu: 2026-12-11T02:27:20Z
-Kartat: 11687 (top75-vs-top75 2649), train/test-raja 2026-09-29
+Ajettu: 2026-12-11T17:53:18Z
+Kartat: 11690 (top75-vs-top75 2649), train/test-raja 2026-09-29
 Kentan CT-etu (train): {'Ancient': 0.528, 'Anubis': 0.487, 'Cache': 0.522, 'Dust II': 0.51, 'Inferno': 0.516, 'Mirage': 0.547, 'Nuke': 0.552, 'Overpass': 0.552, '_all': 0.528}
 
 === K-haku (train, log loss / kierros) ===
