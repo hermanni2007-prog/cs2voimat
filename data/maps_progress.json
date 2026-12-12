@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-11T17:53:17.795432+00:00",
+  "updated_utc": "2026-12-12T09:31:28.636338+00:00",
   "tournaments_total": 978,
   "tournaments_done": 978,
   "tournaments_ok": 858,
   "tournaments_ok_no_brackets": 96,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 11766,
+  "maps_collected": 11771,
   "last_tournament": {
-    "tournament": "ECL Season 52: SA Cup #4",
+    "tournament": "PGL Major Singapore 2026",
     "status": "ok",
-    "maps_found": 3,
-    "at": "2026-12-11T17:53:17.791566+00:00"
+    "maps_found": 5,
+    "at": "2026-12-12T09:31:28.632563+00:00"
   }
 }
