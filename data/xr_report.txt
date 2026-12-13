@@ -1,26 +1,26 @@
-Ajettu: 2026-12-13T01:19:55Z
-Kartat: 11713 (top75-vs-top75 2661), train/test-raja 2026-10-01
-Kentan CT-etu (train): {'Ancient': 0.528, 'Anubis': 0.487, 'Cache': 0.522, 'Dust II': 0.51, 'Inferno': 0.516, 'Mirage': 0.547, 'Nuke': 0.552, 'Overpass': 0.552, '_all': 0.528}
+Ajettu: 2026-12-13T14:37:44Z
+Kartat: 11724 (top75-vs-top75 2672), train/test-raja 2026-10-02
+Kentan CT-etu (train): {'Ancient': 0.528, 'Anubis': 0.487, 'Cache': 0.521, 'Dust II': 0.51, 'Inferno': 0.516, 'Mirage': 0.547, 'Nuke': 0.552, 'Overpass': 0.552, '_all': 0.528}
 
 === K-haku (train, log loss / kierros) ===
   K=  0.5  train_round_ll=0.68995
   K=    1  train_round_ll=0.68951
-  K=    2  train_round_ll=0.68904
-  K=    3  train_round_ll=0.68885
+  K=    2  train_round_ll=0.68905
+  K=    3  train_round_ll=0.68886
   K=    4  train_round_ll=0.68882
-  K=    6  train_round_ll=0.68904
+  K=    6  train_round_ll=0.68905
   K=    8  train_round_ll=0.68953
   K=   12  train_round_ll=0.69100
-  K=   16  train_round_ll=0.69299
+  K=   16  train_round_ll=0.69300
 
 Valittu (train): K=4, tau=0.25
 
 === TESTI (nakematon jakso, top75-vs-top75) ===
-1) Kierrokset: xR 0.69270 vs pelkka CT/T-perustaso 0.69015  (n=22236 kierrosta)
-2) Kartat:     xR 0.6926 vs 50/50 0.6931  (n=535)
-3) SARJAT (samat 460 sarjaa, train-sarjoja kalibrointiin 1218):
-     raaka:        xR 0.6855  vs tuotanto-Elo 0.6785
-     kalibroitu:   xR 0.6853 (tau=0.7)  vs tuotanto-Elo 0.6757 (tau=0.6)
-     osumatarkkuus (kalibrointi ei vaikuta): xR 0.546  vs tuotanto-Elo 0.602
+1) Kierrokset: xR 0.69243 vs pelkka CT/T-perustaso 0.69009  (n=22208 kierrosta)
+2) Kartat:     xR 0.6919 vs 50/50 0.6931  (n=536)
+3) SARJAT (samat 457 sarjaa, train-sarjoja kalibrointiin 1222):
+     raaka:        xR 0.6854  vs tuotanto-Elo 0.6779
+     kalibroitu:   xR 0.6852 (tau=0.7)  vs tuotanto-Elo 0.6752 (tau=0.6)
+     osumatarkkuus (kalibrointi ei vaikuta): xR 0.547  vs tuotanto-Elo 0.602
 
 -> xR EI paranna sarjaennustetta, kun molemmat on kalibroitu reilusti train-datalla.
