@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-14T22:18:04.517284+00:00",
-  "tournaments_total": 979,
-  "tournaments_done": 979,
-  "tournaments_ok": 858,
+  "updated_utc": "2026-12-15T16:48:00.069729+00:00",
+  "tournaments_total": 988,
+  "tournaments_done": 988,
+  "tournaments_ok": 867,
   "tournaments_ok_no_brackets": 97,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 11809,
+  "maps_collected": 11921,
   "last_tournament": {
-    "tournament": "Punto Gamers Cup '26 S2 Qual - Group A",
-    "status": "ok_no_brackets",
-    "maps_found": 0,
-    "at": "2026-12-14T05:39:31.943298+00:00"
+    "tournament": "EU Pro League Series 11 - Playoffs",
+    "status": "ok",
+    "maps_found": 4,
+    "at": "2026-12-15T16:48:00.066795+00:00"
   }
 }
