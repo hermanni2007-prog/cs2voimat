@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-16T08:20:57.199733+00:00",
-  "tournaments_total": 989,
-  "tournaments_done": 989,
-  "tournaments_ok": 867,
-  "tournaments_ok_no_brackets": 98,
+  "updated_utc": "2026-12-16T19:15:53.445504+00:00",
+  "tournaments_total": 1007,
+  "tournaments_done": 1007,
+  "tournaments_ok": 882,
+  "tournaments_ok_no_brackets": 101,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 11921,
+  "maps_collected": 12086,
   "last_tournament": {
-    "tournament": "IESF WEC 2026 - Group A",
+    "tournament": "Svenska Cupen 2026 - Group B",
     "status": "ok_no_brackets",
     "maps_found": 0,
-    "at": "2026-12-16T08:20:57.195632+00:00"
+    "at": "2026-12-16T19:15:53.441972+00:00"
   }
 }
