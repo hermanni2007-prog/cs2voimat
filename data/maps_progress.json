@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-15T16:48:00.069729+00:00",
-  "tournaments_total": 988,
-  "tournaments_done": 988,
+  "updated_utc": "2026-12-16T08:20:57.199733+00:00",
+  "tournaments_total": 989,
+  "tournaments_done": 989,
   "tournaments_ok": 867,
-  "tournaments_ok_no_brackets": 97,
+  "tournaments_ok_no_brackets": 98,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
   "maps_collected": 11921,
   "last_tournament": {
-    "tournament": "EU Pro League Series 11 - Playoffs",
-    "status": "ok",
-    "maps_found": 4,
-    "at": "2026-12-15T16:48:00.066795+00:00"
+    "tournament": "IESF WEC 2026 - Group A",
+    "status": "ok_no_brackets",
+    "maps_found": 0,
+    "at": "2026-12-16T08:20:57.195632+00:00"
   }
 }
