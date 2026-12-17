@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-17T18:42:39.444063+00:00",
+  "updated_utc": "2026-12-17T23:13:36.138373+00:00",
   "window_days": 240,
   "teams_total": 75,
   "teams_done": 75,
   "teams_ok": 69,
   "teams_not_found": 6,
   "teams_error": 0,
-  "matches_collected": 6798,
+  "matches_collected": 6811,
   "last_team": {
-    "team": "Butterfly",
-    "status": "not_found",
-    "matches_found": 2,
-    "at": "2026-12-17T18:42:39.442731+00:00"
+    "team": "Betclic",
+    "status": "ok",
+    "matches_found": 0,
+    "at": "2026-12-17T23:13:36.136288+00:00"
   }
 }
