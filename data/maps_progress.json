@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-16T19:15:53.445504+00:00",
-  "tournaments_total": 1007,
-  "tournaments_done": 1007,
-  "tournaments_ok": 882,
+  "updated_utc": "2026-12-17T00:40:45.368766+00:00",
+  "tournaments_total": 1008,
+  "tournaments_done": 1008,
+  "tournaments_ok": 883,
   "tournaments_ok_no_brackets": 101,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 12086,
+  "maps_collected": 12095,
   "last_tournament": {
-    "tournament": "Svenska Cupen 2026 - Group B",
-    "status": "ok_no_brackets",
-    "maps_found": 0,
-    "at": "2026-12-16T19:15:53.441972+00:00"
+    "tournament": "DraculaN Season 8 - Playoffs",
+    "status": "ok",
+    "maps_found": 9,
+    "at": "2026-12-17T00:40:45.362412+00:00"
   }
 }

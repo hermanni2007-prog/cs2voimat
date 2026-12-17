@@ -1,3 +1,3 @@
-Ajettu: 2026-12-16T19:15:53Z
+Ajettu: 2026-12-17T00:40:45Z
 [VIRHE] 6 joukkueen omaa sivua ei loydy (niiden ottelut muita kuin top75-joukkueita vastaan puuttuvat): ['Jam', 'Color', 'Butterfly', 'ASTRAL', 'ex-Zero Tenacity', 'THUNDERdOWNUNDER']
 [VIRHE] 2 tuplaottelua historical_matches-taulussa, esim. ['QUAZAR 2026-10-11T13:00 (2 rivia)', 'Butterfly 2026-10-11T13:00 (2 rivia)']
