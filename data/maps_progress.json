@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-18T18:46:59.420540+00:00",
-  "tournaments_total": 1011,
-  "tournaments_done": 1011,
-  "tournaments_ok": 887,
+  "updated_utc": "2026-12-18T23:13:11.656845+00:00",
+  "tournaments_total": 1013,
+  "tournaments_done": 1013,
+  "tournaments_ok": 889,
   "tournaments_ok_no_brackets": 100,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 12143,
+  "maps_collected": 12199,
   "last_tournament": {
-    "tournament": "eXTREMESLAND 2026 - Group A",
-    "status": "ok_no_brackets",
-    "maps_found": 0,
-    "at": "2026-12-18T14:41:47.501125+00:00"
+    "tournament": "IESF WEC 2026 - Playoffs",
+    "status": "ok",
+    "maps_found": 8,
+    "at": "2026-12-18T23:13:11.654009+00:00"
   }
 }
