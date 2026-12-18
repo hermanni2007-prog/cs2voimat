@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-18T01:41:54.262316+00:00",
+  "updated_utc": "2026-12-18T08:00:31.344983+00:00",
   "tournaments_total": 1011,
   "tournaments_done": 1011,
   "tournaments_ok": 887,
@@ -8,9 +8,9 @@
   "tournaments_error": 0,
   "maps_collected": 12143,
   "last_tournament": {
-    "tournament": "Svenska Cupen 2026 - Group B",
-    "status": "ok",
+    "tournament": "eXTREMESLAND 2026 - Group A",
+    "status": "ok_no_brackets",
     "maps_found": 0,
-    "at": "2026-12-17T23:15:21.707347+00:00"
+    "at": "2026-12-18T08:00:31.342252+00:00"
   }
 }
