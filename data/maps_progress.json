@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-19T17:32:58.832197+00:00",
-  "tournaments_total": 1013,
-  "tournaments_done": 1013,
-  "tournaments_ok": 889,
+  "updated_utc": "2026-12-19T21:13:40.609859+00:00",
+  "tournaments_total": 1015,
+  "tournaments_done": 1015,
+  "tournaments_ok": 891,
   "tournaments_ok_no_brackets": 100,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 12199,
+  "maps_collected": 12225,
   "last_tournament": {
-    "tournament": "IESF WEC 2026 - Playoffs",
+    "tournament": "Punto Gamers Cup 2026 Season 2",
     "status": "ok",
-    "maps_found": 8,
-    "at": "2026-12-18T23:13:11.654009+00:00"
+    "maps_found": 3,
+    "at": "2026-12-19T21:13:40.607600+00:00"
   }
 }
