@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-12-19T13:15:39.349678+00:00",
+  "updated_utc": "2026-12-19T17:32:58.446051+00:00",
   "window_days": 240,
   "teams_total": 75,
-  "teams_done": 75,
-  "teams_ok": 69,
+  "teams_done": 24,
+  "teams_ok": 18,
   "teams_not_found": 6,
   "teams_error": 0,
   "matches_collected": 6836,
