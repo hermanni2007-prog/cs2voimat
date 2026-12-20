@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-20T02:16:24.585514+00:00",
+  "updated_utc": "2026-12-20T09:01:30.212278+00:00",
   "window_days": 240,
   "teams_total": 75,
   "teams_done": 75,
   "teams_ok": 69,
   "teams_not_found": 6,
   "teams_error": 0,
-  "matches_collected": 6849,
+  "matches_collected": 6856,
   "last_team": {
     "team": "Luminosity",
     "status": "ok",
     "matches_found": 0,
-    "at": "2026-12-19T21:10:10.064038+00:00"
+    "at": "2026-12-20T09:01:30.210800+00:00"
   }
 }
