@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-20T09:03:15.801919+00:00",
+  "updated_utc": "2026-12-20T15:00:36.225576+00:00",
   "tournaments_total": 1017,
   "tournaments_done": 1017,
   "tournaments_ok": 893,
   "tournaments_ok_no_brackets": 100,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 12266,
+  "maps_collected": 12268,
   "last_tournament": {
     "tournament": "eXTREMESLAND 2026 - Playoffs",
     "status": "ok",
-    "maps_found": 4,
-    "at": "2026-12-20T09:03:15.799428+00:00"
+    "maps_found": 2,
+    "at": "2026-12-20T15:00:36.223323+00:00"
   }
 }
