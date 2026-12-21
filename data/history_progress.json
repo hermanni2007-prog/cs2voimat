@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-21T01:41:52.201932+00:00",
+  "updated_utc": "2026-12-21T07:45:13.166156+00:00",
   "window_days": 240,
   "teams_total": 75,
   "teams_done": 75,
@@ -8,9 +8,9 @@
   "teams_error": 0,
   "matches_collected": 6867,
   "last_team": {
-    "team": "Luminosity",
+    "team": "NRG",
     "status": "ok",
     "matches_found": 0,
-    "at": "2026-12-21T01:41:52.199849+00:00"
+    "at": "2026-12-21T07:45:13.004820+00:00"
   }
 }
