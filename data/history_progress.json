@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-24T16:37:19.319883+00:00",
+  "updated_utc": "2026-12-24T22:09:32.695195+00:00",
   "window_days": 240,
   "teams_total": 75,
-  "teams_done": 0,
-  "teams_ok": 0,
-  "teams_not_found": 0,
+  "teams_done": 75,
+  "teams_ok": 69,
+  "teams_not_found": 6,
   "teams_error": 0,
-  "matches_collected": 6869,
+  "matches_collected": 6871,
   "last_team": {
     "team": "NRG",
-    "status": "pending",
+    "status": "ok",
     "matches_found": 0,
-    "at": "2026-12-24T03:09:11.082379+00:00"
+    "at": "2026-12-24T22:09:32.692230+00:00"
   }
 }

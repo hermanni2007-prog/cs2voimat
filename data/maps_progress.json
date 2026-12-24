@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-24T16:37:19.577930+00:00",
+  "updated_utc": "2026-12-24T22:10:08.533926+00:00",
   "tournaments_total": 1018,
   "tournaments_done": 1018,
-  "tournaments_ok": 893,
-  "tournaments_ok_no_brackets": 101,
+  "tournaments_ok": 894,
+  "tournaments_ok_no_brackets": 100,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 12287,
+  "maps_collected": 12296,
   "last_tournament": {
     "tournament": "LG UltraGear 1000Hz Cup - Group B",
-    "status": "ok_no_brackets",
-    "maps_found": 0,
-    "at": "2026-12-23T11:12:45.218280+00:00"
+    "status": "ok",
+    "maps_found": 9,
+    "at": "2026-12-24T22:10:08.531377+00:00"
   }
 }
