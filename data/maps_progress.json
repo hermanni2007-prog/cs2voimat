@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-26T18:56:13.010429+00:00",
+  "updated_utc": "2026-12-26T23:23:25.164982+00:00",
   "tournaments_total": 1020,
   "tournaments_done": 1020,
   "tournaments_ok": 895,
   "tournaments_ok_no_brackets": 101,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 12300,
+  "maps_collected": 12304,
   "last_tournament": {
-    "tournament": "VOID Masters 2026 - Group A",
-    "status": "ok_no_brackets",
-    "maps_found": 0,
-    "at": "2026-12-26T14:56:56.803729+00:00"
+    "tournament": "CyberClash Season 3",
+    "status": "ok",
+    "maps_found": 4,
+    "at": "2026-12-26T23:23:25.161444+00:00"
   }
 }

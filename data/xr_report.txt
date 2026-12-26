@@ -1,26 +1,26 @@
-Ajettu: 2026-12-26T18:56:13Z
-Kartat: 12025 (top75-vs-top75 2711), train/test-raja 2026-10-03
-Kentan CT-etu (train): {'Ancient': 0.528, 'Anubis': 0.487, 'Cache': 0.52, 'Dust II': 0.51, 'Inferno': 0.516, 'Mirage': 0.546, 'Nuke': 0.552, 'Overpass': 0.552, '_all': 0.528}
+Ajettu: 2026-12-26T23:23:25Z
+Kartat: 12029 (top75-vs-top75 2713), train/test-raja 2026-10-03
+Kentan CT-etu (train): {'Ancient': 0.528, 'Anubis': 0.487, 'Cache': 0.519, 'Dust II': 0.51, 'Inferno': 0.516, 'Mirage': 0.546, 'Nuke': 0.552, 'Overpass': 0.552, '_all': 0.528}
 
 === K-haku (train, log loss / kierros) ===
-  K=  0.5  train_round_ll=0.68998
-  K=    1  train_round_ll=0.68954
-  K=    2  train_round_ll=0.68908
-  K=    3  train_round_ll=0.68889
+  K=  0.5  train_round_ll=0.68997
+  K=    1  train_round_ll=0.68953
+  K=    2  train_round_ll=0.68907
+  K=    3  train_round_ll=0.68888
   K=    4  train_round_ll=0.68885
-  K=    6  train_round_ll=0.68909
-  K=    8  train_round_ll=0.68958
-  K=   12  train_round_ll=0.69106
+  K=    6  train_round_ll=0.68908
+  K=    8  train_round_ll=0.68957
+  K=   12  train_round_ll=0.69105
   K=   16  train_round_ll=0.69306
 
 Valittu (train): K=4, tau=0.25
 
 === TESTI (nakematon jakso, top75-vs-top75) ===
-1) Kierrokset: xR 0.69224 vs pelkka CT/T-perustaso 0.68999  (n=22504 kierrosta)
-2) Kartat:     xR 0.6912 vs 50/50 0.6931  (n=544)
-3) SARJAT (samat 456 sarjaa, train-sarjoja kalibrointiin 1244):
-     raaka:        xR 0.6834  vs tuotanto-Elo 0.6773
-     kalibroitu:   xR 0.6842 (tau=0.65)  vs tuotanto-Elo 0.6748 (tau=0.6)
+1) Kierrokset: xR 0.69228 vs pelkka CT/T-perustaso 0.68998  (n=22512 kierrosta)
+2) Kartat:     xR 0.6915 vs 50/50 0.6931  (n=544)
+3) SARJAT (samat 456 sarjaa, train-sarjoja kalibrointiin 1245):
+     raaka:        xR 0.6838  vs tuotanto-Elo 0.6773
+     kalibroitu:   xR 0.6845 (tau=0.65)  vs tuotanto-Elo 0.6748 (tau=0.6)
      osumatarkkuus (kalibrointi ei vaikuta): xR 0.546  vs tuotanto-Elo 0.599
 
 -> xR EI paranna sarjaennustetta, kun molemmat on kalibroitu reilusti train-datalla.
