@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-30T10:37:23.296761+00:00",
+  "updated_utc": "2026-12-30T18:16:19.437324+00:00",
   "tournaments_total": 1021,
   "tournaments_done": 1021,
   "tournaments_ok": 896,
   "tournaments_ok_no_brackets": 101,
   "tournaments_not_found": 24,
   "tournaments_error": 0,
-  "maps_collected": 12316,
+  "maps_collected": 12320,
   "last_tournament": {
     "tournament": "VOID Masters 2026 - Playoffs",
     "status": "ok",
-    "maps_found": 6,
-    "at": "2026-12-29T16:39:53.681631+00:00"
+    "maps_found": 4,
+    "at": "2026-12-30T18:16:19.434309+00:00"
   }
 }
