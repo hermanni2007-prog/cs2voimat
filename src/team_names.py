@@ -46,7 +46,16 @@ SUBTEAM_MARKERS = {"academy", "young", "blud", "reserve", "female", "next", "are
 
 # Nimet, joita sanarajavertailu ei tunnista (2026-10-04: 1win esiintyy
 # Liquipediassa nimella "1w Team", joten mallilla oli 1winille 0 ottelua).
-EXPLICIT_ALIASES = {"1w team": "1win"}
+EXPLICIT_ALIASES = {
+    "1w team": "1win",
+    "astral esports": "ASTRAL",
+    "ex-z10": "ex-Zero Tenacity",
+    "thunder downunder": "THUNDERdOWNUNDER",
+}
+# Lyhyet / monimerkityksiset nimet: vain tarkka nimi tai yllä dokumentoitu
+# alias. Näin esim. Space Jam ei päädy Jamiksi, eikä Off Chops vanhalle
+# THUNDERdOWNUNDERille.
+EXACT_ONLY = {"jam", "color", "butterfly", "astral", "ex-zero tenacity", "thunderdownunder"}
 
 
 def resolve_to_canonical(name: str, canonical_names: set) -> str:
@@ -57,7 +66,10 @@ def resolve_to_canonical(name: str, canonical_names: set) -> str:
         return name
     if name in canonical_names:
         return name
-    key = name.lower()
+    key = " ".join(name.casefold().replace("_", " ").split())
+    exact = next((t for t in canonical_names if t.casefold() == key), None)
+    if exact is not None:
+        return exact
     alias = EXPLICIT_ALIASES.get(key)
     if alias in canonical_names:
         return alias
@@ -67,6 +79,8 @@ def resolve_to_canonical(name: str, canonical_names: set) -> str:
     candidates = []
     for full in canonical_names:
         full_l = full.lower()
+        if full_l in EXACT_ONLY:
+            continue
         # min. 2 merkkia (ei 3): "G2", "B8", "9z" ovat lyhyita mutta
         # alfanumeerisina koodeina epatodennakoisia osumaan vahingossa
         # sanarajan sisalla - sanarajaehto (\b) on jo paasuoja vaaria
@@ -79,3 +93,4 @@ def resolve_to_canonical(name: str, canonical_names: set) -> str:
         return name
     candidates.sort(key=len)
     return candidates[0]
+

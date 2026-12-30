@@ -50,8 +50,8 @@ def check_history_freshness(conn) -> list:
                                    f"{[(t, (m or '')[:80]) for t, m in errored[:10]]}"))
     not_found = [r[0] for r in conn.execute("SELECT team FROM history_team_progress WHERE status='not_found'")]
     if not_found:
-        problems.append(("VIRHE", f"{len(not_found)} joukkueen omaa sivua ei loydy (niiden ottelut muita "
-                                   f"kuin top75-joukkueita vastaan puuttuvat): {not_found}"))
+        problems.append(("VIRHE", f"{len(not_found)} joukkueen omaa sivua ei ole tunnistettu (otteluhistoria voi olla vajaa): "
+                                   f"{not_found}"))
     if never:
         problems.append(("VAROITUS", f"{len(never)} joukkuetta ei ole KOSKAAN haettu: {never[:10]}"))
     if stale_warn:
@@ -61,6 +61,22 @@ def check_history_freshness(conn) -> list:
         problems.append(("VIRHE", f"{len(stale_error)} joukkuetta yli {STALE_ERROR_HOURS}h vanhaa "
                                    f"- kerays on todennakoisesti jumissa: {[t for t, _ in stale_error[:10]]}"))
     return problems
+
+
+def check_known_history_source_errors(conn) -> list:
+    """18.12.2026 audit: väärään joukkueeseen liitetyt lähdesivut.
+    Ei poista dataa; korjaus ja uudelleenlaskenta hyväksytään erikseen.
+    """
+    wrong = conn.execute(
+        "SELECT source_page, COUNT(*) FROM historical_matches "
+        "WHERE team='Butterfly' AND source_page IN "
+        "('DONSTU Esports/Matches', 'Nuclear TigeRES/Matches') "
+        "GROUP BY source_page ORDER BY source_page"
+    ).fetchall()
+    if not wrong:
+        return []
+    return [("VIRHE", f"Butterfly: {sum(count for _, count in wrong)} väärän "
+                       f"joukkueen lähderiviä: {wrong}; vaatii erillisen datakorjauksen")]
 
 
 def check_dedup_sanity(conn) -> list:
@@ -127,6 +143,7 @@ def main() -> int:
     conn = get_connection()
     all_problems = []
     all_problems += check_history_freshness(conn)
+    all_problems += check_known_history_source_errors(conn)
     all_problems += check_dedup_sanity(conn)
     all_problems += check_duplicate_matches(conn)
     all_problems += check_bracket_progress_stuck(conn)
@@ -147,3 +164,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

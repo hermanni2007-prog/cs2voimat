@@ -34,7 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from db import get_connection, init_db  # noqa: E402
-from liquipedia_client import LiquipediaBlocked, LiquipediaClient, parse_matches_table  # noqa: E402
+from liquipedia_client import (LiquipediaBlocked, LiquipediaClient, parse_matches_table,
+                               STRICT_TEAM_NAMES)  # noqa: E402
 from match_dedup import remove_exact_variant_rows, remove_rescheduled_rows, remove_superseded_manual_rows  # noqa: E402
 from team_names import load_top50_names, resolve_to_canonical  # noqa: E402
 
@@ -144,26 +145,16 @@ def write_progress_snapshot(conn) -> None:
     )
 
 
-# VRS:n lyhyt nimi tormaa Liquipediassa toiseen sivuun (yleensa pelaajan
-# nimimerkki) eika kyseessa ole uudelleenohjaus vaan kaksi eri sivua, joten
-# automaattinen resolveri ei loyda oikeaa. Havaittu kasin 2026-09-17.
-TEAM_ALIASES = {
-    "Spirit": "Team Spirit",
-    "Aurora": "Aurora Gaming",
-    # top50->top75-laajennus (2026-09-18): kanoninen nimi ilman valilyontia
-    # (jo havaittu DB-kaytanto, ks. IEM Cologne Stage 1 -kertoimet), mutta
-    # Liquipedian oma sivunimi sisaltaa valilyonnin - haku epaonnistuisi
-    # ilman tata.
-    "THUNDERdOWNUNDER": "THUNDER dOWNUNDER",
-    # 2026-09-30: Liquipedian nayttonimet (nahty vastustajasarakkeessa ennen
-    # nimien normalisointia) - lyhyt nimi ei ohjaudu oikealle sivulle.
-    "BBL": "BBL Esports",
-    "ASTRAL": "ASTRAL Esports",
-    "Imperial": "Imperial Esports",
-    "Butterfly": "Butterfly (Russian team)",
-    # 2026-10-04: 1winin sivu Liquipediassa on "1w Team" (vastustajasarakkeen nimi).
-    "1win": "1w Team",
-}
+# 2026-10-11 Liquipedian mukaan THUNDERdOWNUNDER vaihtoi nimeä Off Chopsiksi.
+# Eri rosteri/nimi; vanhan nimen historiaa ei jatketa myöhemmillä otteluilla.
+# Päivän 11.10. rajatapaukset jäävät erilliseen tarkastukseen.
+THUNDER_RENAME_UTC = datetime(2026, 10, 11, tzinfo=timezone.utc)
+
+
+def history_row_in_window(team_name: str, match_dt: datetime, cutoff_utc: datetime) -> bool:
+    return match_dt >= cutoff_utc and (
+        team_name.casefold() != "thunderdownunder" or match_dt < THUNDER_RENAME_UTC
+    )
 
 
 def touched_skip_enabled(conn) -> bool:
@@ -185,6 +176,11 @@ def active_teams(conn) -> set:
 def process_team(conn, client: LiquipediaClient, team_name: str, cutoff_utc: datetime,
                  touched: str = None, skip_if_unchanged: bool = False) -> None:
     try:
+        # Kuuden ongelmajoukkueen vanhoihin sivu- ja touched-arvoihin
+        # ei luoteta, ennen kuin tunnistus on tehty uudelleen.
+        if team_name.casefold() in STRICT_TEAM_NAMES:
+            touched = None
+            skip_if_unchanged = False
         prev_touched, prev_hash = conn.execute(
             "SELECT page_touched, content_hash FROM history_team_progress WHERE team=?", (team_name,)
         ).fetchone() or (None, None)
@@ -197,15 +193,15 @@ def process_team(conn, client: LiquipediaClient, team_name: str, cutoff_utc: dat
             log.info("OHITETTU %s: sivu ei muuttunut (touched %s)", team_name, touched)
             return
 
-        lookup_name = TEAM_ALIASES.get(team_name, team_name)
         tried = []
-        page_title = client.resolve_team_page(lookup_name, tried)
+        page_title = client.resolve_team_page(team_name, tried)
         if not page_title:
             # error-kentta paivitetaan: muuten siihen jaa vanha virhe (esim.
             # 18.9. 429), joka johtaa harhaan tilaa tarkistettaessa.
             err = "Sivua ei loytynyt, kokeiltu: " + " | ".join(tried)
             conn.execute(
-                "UPDATE history_team_progress SET status='not_found', last_attempt_utc=?, error_message=? WHERE team=?",
+                "UPDATE history_team_progress SET status='not_found', last_attempt_utc=?, error_message=?, "
+                "liquipedia_page=NULL, matches_found=0, page_touched=NULL, content_hash=NULL WHERE team=?",
                 (now_utc_iso(), err, team_name),
             )
             conn.commit()
@@ -213,13 +209,14 @@ def process_team(conn, client: LiquipediaClient, team_name: str, cutoff_utc: dat
             return
 
         html = client.fetch_rendered_html(page_title)
-        rows = parse_matches_table(html, team_name=team_name)
+        rows = parse_matches_table(html, team_name=page_title.removesuffix("/Matches"))
         top50_names = load_top50_names()
 
         inserted = 0
+        current = []
         for row in rows:
             match_dt = datetime.fromisoformat(row["match_date_utc"])
-            if match_dt < cutoff_utc:
+            if not history_row_in_window(team_name, match_dt, cutoff_utc):
                 continue
             # BUGI (loydetty 2026-09-17): Liquipedia nayttaa vastustajan
             # TAYDELLA nimella ("G2 Esports"), mutta oma joukkue tallentuu
@@ -227,6 +224,11 @@ def process_team(conn, client: LiquipediaClient, team_name: str, cutoff_utc: dat
             # oikea joukkue halkeaa kahdeksi eri Elo-entiteetiksi. Ks.
             # src/team_names.py:n docstring. Vaikutti 24/50 joukkueeseen.
             opponent = resolve_to_canonical(row["opponent"], top50_names)
+            if opponent.casefold() == team_name.casefold() or opponent.casefold() == page_title.removesuffix("/Matches").casefold():
+                log.warning("%s: oma nimi vastustajana, rivi hylätty", team_name)
+                continue
+            current.append((row["match_date_utc"], opponent, row["tournament"],
+                            row["score_team"], row["score_opponent"]))
             cur = conn.execute(
                 """INSERT OR IGNORE INTO historical_matches
                    (match_date_utc, team, opponent, tier, match_type, tournament,
@@ -247,13 +249,9 @@ def process_team(conn, client: LiquipediaClient, team_name: str, cutoff_utc: dat
                          AND tournament_page IS NULL""",
                     (row["tournament_page"], row["match_date_utc"], team_name, opponent, row["tournament"]),
                 )
+        if team_name.casefold() in STRICT_TEAM_NAMES and not current:
+            raise RuntimeError(f"{page_title}: ei kelvollisia rivejä 240 päivän ikkunassa")
 
-        # Tuplien esto (2026-09-28): siirretyn ajan / muuttuneen nimen jattamat vanhat rivit pois.
-        current = [
-            (r["match_date_utc"], resolve_to_canonical(r["opponent"], top50_names), r["tournament"],
-             r["score_team"], r["score_opponent"])
-            for r in rows if datetime.fromisoformat(r["match_date_utc"]) >= cutoff_utc
-        ]
         removed = remove_rescheduled_rows(conn, team_name, page_title, current, cutoff_utc.isoformat())
         if removed:
             log.info("%s: poistettu %d vanhentunutta tuplariviä (siirretty aika / muuttunut nimi)", team_name, removed)
@@ -271,9 +269,9 @@ def process_team(conn, client: LiquipediaClient, team_name: str, cutoff_utc: dat
         conn.execute(
             """UPDATE history_team_progress
                SET status='ok', liquipedia_page=?, matches_found=?, last_attempt_utc=?, error_message=NULL,
-                   page_touched=COALESCE(?, page_touched), content_hash=?
+                   page_touched=CASE WHEN liquipedia_page=? THEN COALESCE(?, page_touched) ELSE NULL END, content_hash=?
                WHERE team=?""",
-            (page_title, inserted, now_utc_iso(), touched, content_hash, team_name),
+            (page_title, inserted, now_utc_iso(), page_title, touched, content_hash, team_name),
         )
         conn.commit()
         log.info("OK %s (%s): %d uutta ottelua (8 kk ikkunassa)", team_name, page_title, inserted)
@@ -372,7 +370,7 @@ def main() -> int:
         "SELECT team, liquipedia_page FROM history_team_progress WHERE liquipedia_page IS NOT NULL"
     ).fetchall())
     try:
-        touched_by_page = client.page_touched_batch(sorted({pages[t] for t in pending if t in pages}))
+        touched_by_page = client.page_touched_batch(sorted({pages[t] for t in pending if t in pages and t.casefold() not in STRICT_TEAM_NAMES}))
     except LiquipediaBlocked as exc:
         log.warning("Liquipedia estaa taman IP:n (%s) - lopetetaan ajo", exc)
         write_progress_snapshot(conn)
@@ -402,3 +400,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

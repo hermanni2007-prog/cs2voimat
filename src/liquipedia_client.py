@@ -21,6 +21,81 @@ import requests
 BASE_URL = "https://liquipedia.net/counterstrike/api.php"
 USER_AGENT = "CS2PelivoimatBot/0.1 (https://github.com/hermanni2007-prog/cs2voimat; hermanni2007@gmail.com)"
 
+
+# VRS:n nimet ja Liquipedian tarkat sivunimet. Nämä ovat nimiehdokkaita,
+# eivät lupaus siitä, että sivu tai otteluhistoria on olemassa.
+# 18.12.2026: Butterfly oli aiemmin liitetty DONSTU:n ja Nuclear TigeRESin
+# sivuille vapaan tekstihaun perusteella; Jam puolestaan Space Jamiin.
+# Nimihakua ei saa käyttää identiteettitodisteena.
+TEAM_PAGE_ALIASES = {
+    "Spirit": ("Team Spirit",),
+    "Aurora": ("Aurora Gaming",),
+    "BBL": ("BBL Esports",),
+    "Imperial": ("Imperial Esports",),
+    "1win": ("1w Team",),
+    "9z": ("9z Team",),
+    "BC.Game": ("BC.Game Esports",),
+    "BETBOOM": ("BetBoom Team",),
+    "Betclic": ("Betclic Apogee Esports",),
+    "DENDELE": ("DENDELE CS",),
+    "EAC": ("Esport Academy Copenhagen",),
+    "FUT": ("FUT Esports",),
+    "FaZe": ("FaZe Clan",),
+    "Falcons": ("Team Falcons",),
+    "G2": ("G2 Esports",),
+    "Inner Circle": ("IC Esports",),
+    "Liquid": ("Team Liquid",),
+    "Luminosity": ("Luminosity Gaming",),
+    "Lynn Vision": ("Lynn Vision Gaming",),
+    "Nemesis": ("Team Nemesis",),
+    "Nemiga": ("Nemiga Gaming",),
+    "Omega": ("OMEGA",),
+    "SINNERS": ("SINNERS Esports",),
+    "Sashi": ("Sashi Esport",),
+    "Vitality": ("Team Vitality",),
+    "paiN": ("PaiN Gaming",),
+    "Jam": ("JAM",),
+    "Color": (),
+    "Butterfly": (),  # Vanha "(Russian team)" -arvaus ei ollut oikea sivu.
+    "ASTRAL": ("ASTRAL Esports",),
+    "ex-Zero Tenacity": ("ex-Z10",),
+    # Liquipedian dokumentoitu uudelleenohjaus THUNDERdOWNUNDER/Matches
+    # -> Off Chops/Matches. Historiakerääjä erottaa vanhan nimen ajanjakson.
+    "THUNDERdOWNUNDER": ("Off Chops", "THUNDER dOWNUNDER"),
+}
+
+# Legacy lookup_name -arvot joita kerääjät ovat välittäneet resolverille.
+# Muut nimet käsitellään sanantarkasti, ei osamerkkijonojen perusteella.
+_LEGACY_LOOKUPS = {
+    "butterfly (russian team)": "Butterfly",
+    "thunder downunder": "THUNDERdOWNUNDER",
+    "astral esports": "ASTRAL",
+}
+STRICT_TEAM_NAMES = frozenset({
+    "jam", "color", "butterfly", "astral", "ex-zero tenacity", "thunderdownunder"
+})
+
+
+def _title_key(title: str) -> str:
+    return " ".join(title.replace("_", " ").split()).casefold()
+
+
+def team_lookup_names(team_name: str) -> tuple[str, ...]:
+    key = _title_key(team_name)
+    canonical = _LEGACY_LOOKUPS.get(key)
+    if canonical is None:
+        canonical = next((name for name in TEAM_PAGE_ALIASES
+                          if _title_key(name) == key), team_name)
+    names = (canonical, *TEAM_PAGE_ALIASES.get(canonical, ()))
+    # JAM ja Jam ovat MediaWikissa mahdollisesti eri otsikoita; deduplikoi
+    # vain täysin saman merkkijonon, älä normalisoi ennen API-kutsua.
+    return tuple(dict.fromkeys(names))
+
+
+def _known_team_title(title: str, names: tuple[str, ...]) -> bool:
+    # Ei pelaaja-, turnaus-, disambiguation- tai academy-sivuja arvauksella.
+    return _title_key(title) in {_title_key(name) for name in names}
+
 # Turvamarginaali ehtojen rajoihin (2 s / 30 s) nostettu 2026-09-28: CI ajaa
 # tunteja yhtajaksoisesti, ja kotiverkon IP estettiin jo kerran.
 QUERY_COOLDOWN_SECONDS = 2.5
@@ -123,13 +198,48 @@ class LiquipediaClient:
             return r
         raise RuntimeError("_request: saavuttamaton tila")
 
-    def page_exists(self, title: str) -> bool:
+    def _resolve_page_titles(self, titles: list[str]) -> dict[str, str]:
+        """Yksi kevyt MediaWiki-kysely: olemassa olevien sivujen oikeat
+        otsikot, mukaan lukien normalisointi ja koko redirect-ketju.
+
+        Virheellistä/tyhjää API-vastausta ei tulkita not_found-tilaksi.
+        Tämä ei tee yhtään action=parse-kutsua eikä muuta cooldown-rajoja.
+        """
+        if not titles:
+            return {}
         r = self._request(
-            {"action": "query", "format": "json", "titles": title},
+            {"action": "query", "format": "json", "titles": "|".join(titles),
+             "redirects": 1, "prop": "info"},
             "_last_query_at", QUERY_COOLDOWN_SECONDS, 20,
         )
-        pages = r.json().get("query", {}).get("pages", {})
-        return not any("missing" in p for p in pages.values())
+        data = r.json()
+        q = data.get("query")
+        if "error" in data or not isinstance(q, dict) or not isinstance(q.get("pages"), dict) or not q["pages"]:
+            raise RuntimeError(f"Virheellinen Liquipedia page query: {data.get('error', 'pages puuttuu')}")
+        links = {item["from"]: item["to"] for item in q.get("normalized", [])}
+        links.update({item["from"]: item["to"] for item in q.get("redirects", [])})
+        pages = {page["title"]: page for page in q["pages"].values() if "title" in page}
+        result = {}
+        for title in titles:
+            current = title
+            seen = set()
+            while current in links:
+                if current in seen:
+                    raise RuntimeError(f"Liquipedia redirect-silmukka: {title}")
+                seen.add(current)
+                current = links[current]
+            page = pages.get(current)
+            if page is None:
+                raise RuntimeError(f"Liquipedia query ei vastannut otsikkoon: {title}")
+            if "missing" in page or "invalid" in page:
+                continue
+            if page.get("ns") != 0 or not isinstance(page.get("pageid"), int) or page["pageid"] <= 0:
+                continue
+            result[title] = page["title"]
+        return result
+
+    def page_exists(self, title: str) -> bool:
+        return bool(self._resolve_page_titles([title]))
 
     def resolve_redirect(self, title: str) -> str:
         """Jos "title" on uudelleenohjaussivu, palauttaa kohdesivun otsikon - muuten "title" sellaisenaan.
@@ -176,63 +286,76 @@ class LiquipediaClient:
         return hits[0]["title"] if hits else None
 
     def resolve_team_page(self, team_name: str, tried: Optional[list] = None) -> Optional[str]:
-        """Palauttaa joukkueen "<Sivu>/Matches"-alasivun otsikon, tai None jos ei loydy.
-        tried: jos annettu, siihen lisataan kaikki kokeillut otsikot (diagnostiikka)."""
+        """Ratkaise joukkueen todellinen /Matches-otsikko.
+
+        Hakutuloksen relevanssi ei todista identiteettiä. Tunnetuille
+        ongelmajoukkueille hyväksytään vain dokumentoidut tarkat nimimuodot
+        ja niiden /Matches-uudelleenohjaukset samoihin nimiin. Muille
+        joukkueille hyväksytään myös MediaWikin oma suora redirect
+        joukkueen perussivulta (ei vapaan tekstihaun tuloksia).
+        """
         tried = tried if tried is not None else []
-        direct = f"{team_name}/Matches"
-        tried.append(direct)
-        if self.page_exists(direct):
-            return direct
+        names = team_lookup_names(team_name)
+        strict = _title_key(names[0]) in STRICT_TEAM_NAMES
+        attempted = set()
 
-        # Kokeile perussivun uudelleenohjausta (esim. "Spirit" -> "Team Spirit").
-        resolved = self.resolve_redirect(team_name)
-        if resolved != team_name:
-            candidate = f"{resolved}/Matches"
-            tried.append(candidate)
-            if self.page_exists(candidate):
-                return candidate
+        def check_matches(bases: tuple[str, ...]) -> Optional[str]:
+            titles = [f"{base}/Matches" for base in bases]
+            titles = [title for title in titles if title not in attempted]
+            attempted.update(titles)
+            tried.extend(titles)
+            resolved = self._resolve_page_titles(titles)
+            for requested in titles:
+                title = resolved.get(requested)
+                if title is None:
+                    continue
+                if not title.endswith("/Matches") or "/" in title[:-len("/Matches")]:
+                    tried.append(f"hylätty -> {title}")
+                    continue
+                if strict and not _known_team_title(title[:-len("/Matches")], names):
+                    tried.append(f"hylätty -> {title}")
+                    continue
+                # Muillakaan joukkueilla ei hyväksytä sattumanvaraista
+                # /Matches-redirectiä: kohteen pitää olla nimiehdokas tai
+                # perussivun nimenomainen MediaWiki-redirect.
+                if not _known_team_title(title[:-len("/Matches")], bases):
+                    tried.append(f"hylätty -> {title}")
+                    continue
+                return title
+            return None
 
-        best = self.search_best_title(team_name)
-        tried.append(f"haku -> {best}")
-        if best:
-            candidate = f"{best}/Matches"
-            tried.append(candidate)
-            if self.page_exists(candidate):
-                return candidate
-            resolved_best = self.resolve_redirect(best)
-            if resolved_best != best:
-                candidate2 = f"{resolved_best}/Matches"
-                tried.append(candidate2)
-                if self.page_exists(candidate2):
-                    return candidate2
-        return None
+        # Ensimmäinen kutsu kattaa kaikki nimiehdokkaat (max 3).
+        found = check_matches(names)
+        if found:
+            return found
+
+        # Perussivun redirect voi poiketa /Matches-redirectistä.
+        tried.extend(f"perussivu: {name}" for name in names)
+        bases = self._resolve_page_titles(list(names))
+        valid_bases = []
+        for base in bases.values():
+            if "/" in base or (strict and not _known_team_title(base, names)):
+                tried.append(f"hylätty perussivu -> {base}")
+                continue
+            valid_bases.append(base)
+        return check_matches(tuple(dict.fromkeys(valid_bases)))
 
     def resolve_team_base_page(self, team_name: str) -> Optional[str]:
-        """Sama resoluutiologiikka kuin resolve_team_page, mutta palauttaa
-        joukkueen PAASIVUN otsikon (ei /Matches-alasivua) - kayttoon
-        roolituksen ("Player Roster") lukemiseen.
+        """Rosteri ja otteluhistoria käyttävät samaa identiteettitarkistusta.
 
-        BUGI 2026-09-17 (loydetty ja korjattu): action=parse EI seuraa
-        uudelleenohjauksia automaattisesti (toisin kuin action=query) -
-        "G2" on uudelleenohjaussivu "G2 Esports":iin, joten alkuperainen
-        "if page_exists(team_name): return team_name" palautti "G2":n
-        (page_exists on totta, koska ohjaussivu ITSE on olemassa), ja
-        fetch_rendered_html("G2") palautti vain tynkatekstin "Redirect to:
-        G2 Esports" - parse_roster_page loysi tietysti 0 rivia. Vaikutti
-        11/50 joukkueeseen (mm. FaZe, Vitality, Liquid, Falcons, G2).
-        resolve_team_page (ottelut) valtti taman vahingossa, koska
-        "{name}/Matches" (esim. "G2/Matches") ei ole itse ohjaussivu vaan
-        EI OLE OLEMASSA ollenkaan, mika pakotti fallback-polun kayttoon.
-        Korjaus: resolve_redirect() AINA ensin, ei vain fallbackina."""
-        resolved = self.resolve_redirect(team_name)
-        if self.page_exists(resolved):
-            return resolved
-        best = self.search_best_title(team_name)
-        if best:
-            resolved_best = self.resolve_redirect(best)
-            if self.page_exists(resolved_best):
-                return resolved_best
-        return None
+        Jos omaa /Matches-sivua ei tunnisteta, ei myöskään arvailla
+        rosterisivua turnauksesta tai pelaajasta. Tämä on tarkoituksella
+        varovainen: väärä rosteri on puuttuvaa pahempi.
+        """
+        matches = self.resolve_team_page(team_name)
+        if not matches:
+            return None
+        base = matches[:-len("/Matches")]
+        if _title_key(team_lookup_names(team_name)[0]) == "thunderdownunder" and _title_key(base) == "off chops":
+            # Nykyisen uuden nimen rosteria ei merkitä vanhan nimen rosteriksi.
+            return None
+        resolved = self._resolve_page_titles([base]).get(base)
+        return resolved if resolved and _title_key(resolved) == _title_key(base) else None
 
     def search_intitle(self, phrase: str) -> list:
         """CirrusSearchin "intitle:" -operaattori: tasmaa vain sivun OTSIKKOON,
@@ -693,3 +816,4 @@ def parse_roster_transitions(html: str) -> list:
         })
 
     return out
+
