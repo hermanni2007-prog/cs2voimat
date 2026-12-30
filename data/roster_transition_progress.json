@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-12-30T15:55:36.675072+00:00",
+  "updated_utc": "2026-12-30T21:47:02.338610+00:00",
   "teams_total": 75,
-  "teams_done": 75,
-  "teams_ok": 75,
+  "teams_done": 0,
+  "teams_ok": 0,
   "transitions_found": 237,
   "transitions_with_citation": 146
 }
