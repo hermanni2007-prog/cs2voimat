@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T18:15:43.253969+00:00",
+  "updated_utc": "2026-12-30T22:56:27.372091+00:00",
   "window_days": 240,
   "teams_total": 75,
   "teams_done": 75,
@@ -8,9 +8,9 @@
   "teams_error": 0,
   "matches_collected": 6880,
   "last_team": {
-    "team": "3DMAX",
-    "status": "ok",
-    "matches_found": 0,
-    "at": "2026-12-30T18:15:43.252124+00:00"
+    "team": "Butterfly",
+    "status": "not_found",
+    "matches_found": 2,
+    "at": "2026-12-30T22:56:27.370072+00:00"
   }
 }
