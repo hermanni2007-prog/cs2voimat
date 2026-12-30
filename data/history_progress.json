@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T22:17:34.516959+00:00",
+  "updated_utc": "2026-12-30T03:10:25.841628+00:00",
   "window_days": 240,
   "teams_total": 75,
   "teams_done": 75,
@@ -8,9 +8,9 @@
   "teams_error": 0,
   "matches_collected": 6878,
   "last_team": {
-    "team": "INFINITE",
+    "team": "3DMAX",
     "status": "ok",
     "matches_found": 0,
-    "at": "2026-12-29T22:17:34.512706+00:00"
+    "at": "2026-12-30T03:10:25.839526+00:00"
   }
 }
